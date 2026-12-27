@@ -1,61 +1,38 @@
-# Lane Detection in Videos
+# Lane detection
 
-This project provides a web application for detecting lanes in videos using OpenCV and Streamlit. The application allows users to upload video files, processes the video to detect lanes, and then enables users to download the processed video.
+A Streamlit app that marks lane lines on a road video and lets you download the result.
 
-## Features
+## How it works
 
-- Detects lanes in video frames.
-- Uses OpenCV for image processing and lane detection.
-- Simple web interface built with Streamlit.
-- Supports video file formats such as MP4.
+1. Convert each frame to grayscale, equalise the histogram and blur it
+2. Find edges with the Canny detector
+3. Keep only the road area ahead, using a trapezoid mask
+4. Find line segments with a Hough transform
+5. Average the left and right segments, weighted by length, and smooth them over the last 10 frames
 
-## Installation
+## Run it
 
-1. Clone the repository:
-   ```bash
-   git clone https://github.com/gauravyadav016-png/Lane_Detection.git
-   cd Lane_Detection
+```bash
+git clone https://github.com/gauravyadav016-png/Lane_Detection.git
+cd Lane_Detection
+pip install streamlit numpy opencv-python "moviepy<2"
+streamlit run app.py
+```
 
+Open `http://localhost:8501`, upload an MP4 (`lane.mp4` is included), click **Process Video** and download the output.
 
-## Usage
+## Input sample
 
-1. Run the Streamlit application:
-   ```bash
-   streamlit run app.py
-   ```
-
-2. Open your web browser and navigate to `http://localhost:8501`.
-
-3. Upload your video file using the provided interface.
-
-4. Click the "Process Video" button to detect lanes in the video and then download the processed video.
-
-## Code Overview
-
-- `app.py`: The main application file that sets up the Streamlit interface and handles file uploads and video processing.
-- `LaneDetection`: A class that provides methods to process video frames and detect lanes.
-- `LaneLineHistory`: A class to keep track of lane lines history for more stable lane detection.
-
-## Dependencies
-
-- `streamlit`: For building the web application interface.
-- `numpy`: For numerical operations.
-- `opencv-python`: For image processing and lane detection.
-- `moviepy`: For handling video file operations.
-- `tempfile`: For handling temporary file storage.
-
-
-## Input Sample
 https://github.com/gauravyadav016-png/Lane_Detection/assets/77223217/b86a95f3-3fd4-479c-81c9-8f72324f35f3
 
+## Output sample
 
-## Output Sample
 https://github.com/gauravyadav016-png/Lane_Detection/assets/77223217/95c00d01-db03-4af7-ab4a-830835ff6c40
 
-## Contributing
+## Limits
 
-Contributions are welcome! Please open an issue or submit a pull request for any improvements or bug fixes.
+Lanes are drawn as straight lines inside a fixed region, so sharp bends and different camera positions are not handled.
 
 ## License
 
-This project is licensed under the MIT License. See the `LICENSE` file for more details.
+MIT. See [LICENSE](LICENSE).
